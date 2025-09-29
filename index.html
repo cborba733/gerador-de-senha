@@ -1,0 +1,42 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gerador de Senhas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Gerador de Senhas</h1>
+    <div class="row">
+      <label for="length">Tamanho: <span id="len-val">16</span></label>
+      <input id="length" type="range" min="4" max="64" value="16" />
+    </div>
+
+    <div class="row options">
+      <label><input type="checkbox" id="lower" checked> Minúsculas (a-z)</label>
+      <label><input type="checkbox" id="upper" checked> Maiúsculas (A-Z)</label>
+      <label><input type="checkbox" id="numbers" checked> Números (0-9)</label>
+      <label><input type="checkbox" id="symbols" checked> Símbolos (!@#$...)</label>
+    </div>
+
+    <div class="row">
+      <button id="generate">Gerar Senha</button>
+      <button id="copy" title="Copiar para a área de transferência">Copiar</button>
+    </div>
+
+    <div class="output">
+      <input id="password" readonly />
+      <div id="strength" class="strength">Força: —</div>
+    </div>
+
+    <details class="help">
+      <summary>Como funciona</summary>
+      <p>Use as opções para escolher os tipos de caracteres e o tamanho. O gerador usa a API Crypto do navegador para produzir números aleatórios criptograficamente seguros.</p>
+    </details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
